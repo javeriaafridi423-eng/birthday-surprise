@@ -63,6 +63,23 @@ footer{padding:35px 10px 5px;color:#ad8393;font:10px Arial,sans-serif;letter-spa
 .spark{position:fixed;pointer-events:none;color:#f6c5d6;opacity:.65;animation:rise 9s linear infinite}
 @keyframes rise{from{transform:translateY(105vh) rotate(0);opacity:0}15%{opacity:.7}to{transform:translateY(-15vh) rotate(220deg);opacity:0}}
 @media(max-width:560px){main{padding-left:13px;padding-right:13px}.photo-grid{gap:8px}.photo-wrap{padding:15px 5px}.balloon{width:31px;height:42px}.b3,.b4{width:27px;height:36px}.photo-caption{font-size:13px}.cake-stage{transform:scale(.88);transform-origin:top center;height:300px}.intro{font-size:15px}}
+
+/* Scroll-triggered celebration decorations */
+.scroll-decor{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.scroll-decor .float-balloon,.scroll-decor .float-heart{position:absolute;opacity:0;will-change:transform,opacity}
+.scroll-decor .float-balloon{width:30px;height:39px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 30% 25%,#ffe6ef,#d9799e 42%,#6c2344);box-shadow:inset -5px -5px 8px #3c102d70,0 5px 16px #d65b8a35}
+.scroll-decor .float-balloon:after{content:"";position:absolute;top:39px;left:15px;height:48px;border-left:1px solid #d6a4b5}
+.scroll-decor .float-heart{font-size:24px;color:#ef9fba;text-shadow:0 0 12px #ef75a5}
+.scroll-decor.play .float-balloon.left{left:3%;animation:balloon-rise 5.5s ease-in-out both}
+.scroll-decor.play .float-balloon.right{right:3%;animation:balloon-rise 6s .25s ease-in-out both}
+.scroll-decor.play .float-heart.one{left:15%;animation:heart-drift 4.5s .2s ease-in-out both}
+.scroll-decor.play .float-heart.two{right:14%;animation:heart-drift 5s .5s ease-in-out both}
+@keyframes balloon-rise{0%{opacity:0;transform:translateY(90px) rotate(-8deg)}15%{opacity:.9}55%{transform:translateY(-18px) rotate(7deg)}100%{opacity:.18;transform:translateY(-125px) rotate(-5deg)}}
+@keyframes heart-drift{0%{opacity:0;transform:translateY(80px) scale(.65) rotate(-15deg)}20%{opacity:.9}65%{transform:translateY(-25px) scale(1.15) rotate(12deg)}100%{opacity:0;transform:translateY(-110px) scale(.8) rotate(25deg)}}
+.photo-section,.cake-section,.message{position:relative;isolation:isolate}
+.photo-section>*:not(.scroll-decor),.cake-section>*:not(.scroll-decor),.message>*{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.scroll-decor .float-balloon,.scroll-decor .float-heart{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -79,7 +96,7 @@ footer{padding:35px 10px 5px;color:#ad8393;font:10px Arial,sans-serif;letter-spa
   <div class="rule"></div>
   <p class="intro">Some people make ordinary moments feel special. Today is all about celebrating you, the memories, the smiles, and all the little things that make you one of a kind.</p>
 
-  <section class="photo-section">
+  <section class="photo-section"><div class="scroll-decor"><span class="float-balloon left"></span><span class="float-balloon right"></span><span class="float-heart one">♥</span><span class="float-heart two">♥</span></div>
     <div class="eyebrow">A few favourite moments</div>
     <h2>Memories <span>to keep</span></h2>
     <div class="photo-grid">
@@ -96,7 +113,7 @@ footer{padding:35px 10px 5px;color:#ad8393;font:10px Arial,sans-serif;letter-spa
     </div>
   </section>
 
-  <section class="cake-section">
+  <section class="cake-section"><div class="scroll-decor"><span class="float-balloon left"></span><span class="float-balloon right"></span><span class="float-heart one">♥</span><span class="float-heart two">♥</span></div>
     <div class="eyebrow">Make a wish</div>
     <h2>A little <span>celebration</span></h2>
     <div class="cake-stage">
@@ -111,7 +128,7 @@ footer{padding:35px 10px 5px;color:#ad8393;font:10px Arial,sans-serif;letter-spa
     <div class="cake-note">May this year bring you endless reasons to smile.</div>
   </section>
 
-  <div class="message">
+  <div class="message"><div class="scroll-decor"><span class="float-balloon left"></span><span class="float-balloon right"></span><span class="float-heart one">♥</span><span class="float-heart two">♥</span></div>
     On your special day, I wish you happiness that stays, success that inspires, and peace in every step ahead. May every little wish of yours find its way to you. Keep smiling and keep being your wonderful self.
     <div class="signature">To my best one ♥</div>
   </div>
@@ -120,6 +137,22 @@ footer{padding:35px 10px 5px;color:#ad8393;font:10px Arial,sans-serif;letter-spa
 <script>
 function reveal(){document.getElementById('opening').classList.add('hide');}
 for(let i=0;i<12;i++){let s=document.createElement('div');s.className='spark';s.textContent=i%2?'✦':'♥';s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*9)+'s';s.style.fontSize=(10+Math.random()*12)+'px';document.body.appendChild(s);}
+
+document.addEventListener('DOMContentLoaded',function(){
+  const layers=document.querySelectorAll('.scroll-decor');
+  if(!('IntersectionObserver' in window)){layers.forEach(x=>x.classList.add('play'));return;}
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.remove('play');
+        void entry.target.offsetWidth;
+        entry.target.classList.add('play');
+      }
+    });
+  },{threshold:0.18});
+  layers.forEach(layer=>observer.observe(layer));
+});
+
 </script>
 </body>
 </html>
