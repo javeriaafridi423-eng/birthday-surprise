@@ -1,119 +1,125 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080607">
-<title>Happy Birthday, Sir Ahtisham</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Surprise for Sir Ahtisham</title>
 <style>
-:root{--pink:#f0a9bd;--rose:#c65b7c;--wine:#641d36;--cream:#fff2f5;--muted:#d5b7c2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#080607;color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#32121f 0%,#10090d 48%,#050405 100%)}
-button{font:inherit;cursor:pointer}
-#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:25px;background:radial-gradient(ellipse at center,#3a1424 0%,#12090e 54%,#050405 100%);transition:opacity 1.3s,visibility 1.3s}
-#intro.hide{opacity:0;visibility:hidden}
-.intro-inner{max-width:560px;position:relative}
-.eyebrow,.kicker{font:10px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e9a5ba}
-.heart{font-size:clamp(80px,20vw,125px);display:block;margin:24px 0;color:#e95883;filter:drop-shadow(0 0 16px #e95883) drop-shadow(0 0 38px #8b1e43);animation:pulse 1.9s infinite}
-@keyframes pulse{50%{transform:scale(1.12)}}
-#intro h1{font-size:clamp(31px,8vw,52px);font-weight:normal;line-height:1.2;margin:10px 0}
-#intro p,.lead{font:14px/1.9 Arial,sans-serif;color:var(--muted)}
-.open{border:1px solid #d77b98;border-radius:40px;padding:14px 29px;background:linear-gradient(135deg,#842744,#3b1022);color:white;font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;margin-top:18px;box-shadow:0 0 25px #9a315466}
-main{opacity:0;transition:opacity 1.5s}main.show{opacity:1}
-section{max-width:950px;margin:auto;text-align:center;padding:78px 20px;position:relative}
-.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
-.hero h2{font-size:clamp(37px,9vw,66px);line-height:1.12;font-weight:normal;margin:18px 0;color:#fff0f4}
-.hero h2 em,h2 em{font-style:normal;color:var(--pink)}
-.rule{width:58px;height:1px;background:linear-gradient(90deg,transparent,#e28ba6,transparent);margin:23px auto}
-.lead{max-width:620px;margin:0 auto}
-.balloons{position:absolute;inset:8% 0 auto;height:190px;pointer-events:none;opacity:.9}
-.balloon{position:absolute;width:39px;height:51px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 30% 25%,#f5b6ca,#a62d54 62%,#451323);box-shadow:inset -7px -5px 10px #25081366,0 0 20px #a52c4c44;animation:drift 5s ease-in-out infinite}
-.balloon:before{content:"";position:absolute;bottom:-6px;left:17px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:7px solid #9a3553}
-.balloon:after{content:"";position:absolute;top:49px;left:19px;width:1px;height:75px;background:#a66a7d88}
-.balloon:nth-child(1){left:7%;top:18px}.balloon:nth-child(2){left:23%;top:70px;transform:scale(.7);animation-delay:1s;background:radial-gradient(circle at 30% 25%,#f7d6df,#b66b84 65%,#522033)}
-.balloon:nth-child(3){right:8%;top:15px;animation-delay:1.5s}.balloon:nth-child(4){right:25%;top:70px;transform:scale(.72);animation-delay:.5s;background:radial-gradient(circle at 30% 25%,#f7d6df,#b66b84 65%,#522033)}
-@keyframes drift{50%{translate:0 -13px;rotate:4deg}}
-.cake-wrap{margin:32px auto 0;position:relative;width:220px;height:180px}
-.cake{position:absolute;bottom:20px;left:20px;width:180px;height:75px;border-radius:10px 10px 18px 18px;background:linear-gradient(90deg,#4b172a,#9c3e5b 48%,#4b172a);box-shadow:0 13px 24px #0009,inset 0 8px #d98aa2}
-.cake:before{content:"";position:absolute;left:0;right:0;top:22px;height:10px;background:#f0c2ce;clip-path:polygon(0 0,100% 0,100% 100%,92% 100%,88% 0,82% 100%,74% 100%,70% 0,62% 100%,53% 100%,48% 0,40% 100%,31% 100%,27% 0,19% 100%,10% 100%,6% 0,0 100%)}
-.cake:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:18px;border-radius:50%;background:#32101d}
-.plate{position:absolute;bottom:8px;left:6px;width:208px;height:15px;border-radius:50%;background:linear-gradient(#f6d7df,#a65c73);box-shadow:0 6px 10px #0008}
-.candle{position:absolute;bottom:94px;left:105px;width:9px;height:39px;border-radius:3px;background:repeating-linear-gradient(135deg,#f9dbe3 0 5px,#a83c5e 5px 9px);z-index:2}
-.flame{position:absolute;bottom:132px;left:103px;width:13px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:radial-gradient(circle at 60% 65%,#fff7c9 0 18%,#ffc45f 35%,#ef6a48 75%);filter:drop-shadow(0 0 9px #ffb44f);animation:flicker .7s infinite alternate}
-@keyframes flicker{to{transform:rotate(-38deg) scale(.85)}}
-.cake-caption{font:9px Arial,sans-serif;letter-spacing:3px;color:#e8a9bc;margin-top:4px}
-h2{font-size:clamp(31px,7vw,48px);font-weight:normal;line-height:1.2;margin:14px 0;color:#fff0f4}
-.tree{height:230px;max-width:340px;margin:25px auto 0;position:relative}
-.trunk{position:absolute;bottom:0;left:50%;height:145px;width:8px;border-radius:8px;background:linear-gradient(90deg,#552438,#c17a8f,#552438);transform:translateX(-50%)}
-.branch{position:absolute;bottom:105px;left:50%;width:105px;height:6px;border-radius:6px;background:#a45b72;transform-origin:left}
-.branch.left{transform:rotate(-43deg)}.branch.right{transform:scaleX(-1) rotate(-43deg)}
-.bloom{position:absolute;color:#f08cac;font-size:26px;text-shadow:0 0 12px #d94372;animation:blossom 3s ease-in-out infinite}
-.b1{left:18%;top:30%}.b2{left:35%;top:9%;animation-delay:.5s}.b3{right:18%;top:28%;animation-delay:1s}.b4{right:35%;top:7%;animation-delay:1.5s}.b5{left:47%;top:0;animation-delay:.8s}
-@keyframes blossom{50%{transform:translateY(-8px) rotate(9deg)}}
-.note{max-width:660px;margin:26px auto;padding:30px 24px;border:1px solid #71354a;border-radius:17px;background:linear-gradient(145deg,#1b0d13,#0b080a);box-shadow:0 14px 45px #0008}
-.note p{font:14px/2 Arial,sans-serif;color:#e5cbd4;margin:0}
-.gallery{display:grid;grid-template-columns:1fr;gap:24px;max-width:590px;margin:34px auto}
-.frame{position:relative;padding:10px;background:linear-gradient(135deg,#f0c4cf,#8b3b58 28%,#2b111b 55%,#d18ba1);border-radius:15px;box-shadow:0 18px 45px #0009,0 0 24px #8f345244}
-.frame:before{content:"";position:absolute;inset:5px;border:1px solid #f4d5df88;border-radius:11px;pointer-events:none;z-index:1}
-.frame img{display:block;width:100%;height:390px;object-fit:cover;object-position:center;border-radius:8px;background:linear-gradient(135deg,#26121b,#10090d)}
-.frame figcaption{font:10px Arial,sans-serif;letter-spacing:3px;color:#f3c6d3;padding:13px 3px 5px}
-.frame .placeholder{height:390px;display:grid;place-items:center;color:#e8b1c2;font:11px Arial,sans-serif;letter-spacing:2px;background:radial-gradient(circle,#391625,#110a0e);border-radius:8px}
-@media(min-width:650px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}.frame img,.frame .placeholder{height:350px}}
-.signature{font-size:25px;color:var(--pink);font-style:italic;margin-top:25px}
-footer{padding:0 20px 85px;text-align:center;color:#b99aa6;font:10px Arial,sans-serif;letter-spacing:2px}
-.float-heart{position:fixed;bottom:-30px;z-index:3;color:#df668b;pointer-events:none;animation:rise linear forwards;opacity:.7}
-@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+:root{--wine:#4b102b;--rose:#d98ca8;--pink:#f4c6d8;--cream:#fff0e8;--gold:#d8b477}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% 10%,#35101f 0,#170811 48%,#090509 100%);color:#fff4f5;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}
+.opening{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle,#4b142d 0,#160811 65%,#080508 100%);transition:opacity 1s,visibility 1s}
+.opening.hide{opacity:0;visibility:hidden;pointer-events:none}
+.open-heart{font-size:66px;color:#f2a9c2;text-shadow:0 0 15px #ff8eb8,0 0 45px #d94d83;animation:heartbeat 1.5s infinite}
+@keyframes heartbeat{50%{transform:scale(1.14)}}
+.opening p{letter-spacing:3px;text-transform:uppercase;font:12px Arial,sans-serif;color:#f0c8d7;margin:24px 0}
+.opening h1{font-size:clamp(26px,7vw,48px);font-weight:400;margin:0 0 28px}
+.opening button{border:1px solid #d8a4b7;background:linear-gradient(135deg,#6d1e3c,#2a0c1b);color:#fff;padding:14px 28px;border-radius:40px;letter-spacing:2px;font:11px Arial,sans-serif;text-transform:uppercase;box-shadow:0 0 24px #a23a6570}
+main{max-width:1000px;margin:auto;padding:30px 18px 70px;text-align:center}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#dca9ba}
+h2{font-size:clamp(34px,8vw,64px);font-weight:400;line-height:1.12;margin:14px 0;color:#fff0f4}
+h2 span{color:#e9a9c1;font-style:italic}
+.subtitle{font:13px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#d9b2c0}
+.rule{width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto}
+.intro{max-width:650px;margin:0 auto;color:#e8cbd4;line-height:1.9;font-size:17px}
+.photo-section{margin:70px auto 50px}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:780px;margin:36px auto 0}
+.photo-wrap{position:relative;min-width:0;padding:18px 12px}
+.photo-frame{position:relative;z-index:2;padding:9px;border:1px solid #c99aaa;background:linear-gradient(145deg,#f4d8df,#6b3048 35%,#210d18 70%,#d7a8b6);box-shadow:0 15px 38px #0009,0 0 24px #d77b9a30;border-radius:5px;transform:rotate(-1deg)}
+.photo-wrap:nth-child(2) .photo-frame{transform:rotate(1deg)}
+.photo-frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:linear-gradient(145deg,#351426,#160b12);border:1px solid #f2d3dc}
+.photo-placeholder{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:linear-gradient(145deg,#351426,#160b12);color:#d9a9ba;font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.photo-placeholder b{font:38px Georgia;color:#e9b6c8;font-weight:400}
+.photo-caption{font:italic 16px Georgia;color:#e9bdcb;margin-top:15px;letter-spacing:1px}
+.balloon{position:absolute;z-index:1;width:42px;height:54px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 30% 25%,#ffdce8 0,#d9799e 35%,#7c294a 100%);box-shadow:inset -7px -7px 12px #3c102d80,0 5px 18px #d65b8a35;animation:float 4s ease-in-out infinite}
+.balloon:before{content:"";position:absolute;bottom:-5px;left:18px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:7px solid #b85b7c}
+.balloon:after{content:"";position:absolute;top:57px;left:21px;width:1px;height:55px;background:#d6a4b5;opacity:.7}
+.b1{left:-1px;top:0;transform:rotate(-12deg)}
+.b2{right:-2px;top:28px;background:radial-gradient(circle at 30% 25%,#ffe4ed,#bd668d 45%,#571a37)}
+.b3{left:7px;bottom:35px;width:34px;height:45px;background:radial-gradient(circle at 30% 25%,#ffe9ef,#b78a9c 45%,#553044)}
+.b4{right:5px;bottom:15px;width:35px;height:46px;background:radial-gradient(circle at 30% 25%,#ffe5ec,#d9a2b6 45%,#71334f)}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.cake-section{margin:80px auto 70px;padding:35px 10px 10px;position:relative}
+.cake-stage{height:330px;display:flex;align-items:flex-end;justify-content:center;position:relative;margin:20px auto 0;max-width:420px}
+.cake-plate{position:absolute;bottom:0;width:min(88%,360px);height:22px;border-radius:50%;background:linear-gradient(#f7d9e3,#9e637a 55%,#3a1527);box-shadow:0 9px 22px #0009}
+.cake{position:relative;width:230px;height:230px;margin-bottom:15px;filter:drop-shadow(0 15px 15px #0008)}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border:1px solid #f5d4df;box-shadow:inset 0 -10px 14px #6b233d55,0 5px 10px #0004}
+.tier.bottom{bottom:0;width:230px;height:86px;border-radius:18px 18px 22px 22px;background:linear-gradient(90deg,#6d1c3b,#e9a9bf 22%,#f5d4df 48%,#b75e7f 78%,#5a1834)}
+.tier.middle{bottom:75px;width:178px;height:75px;border-radius:16px 16px 18px 18px;background:linear-gradient(90deg,#3e1028,#bd6c8a 25%,#f4c8d7 52%,#b55d7d 80%,#4a122d)}
+.tier.top{bottom:140px;width:126px;height:66px;border-radius:15px 15px 17px 17px;background:linear-gradient(90deg,#6c2440,#f4c7d6 35%,#fff0f3 55%,#b66a87)}
+.drip{position:absolute;left:0;right:0;top:0;height:20px;border-radius:50%;background:#fff0f4;box-shadow:0 4px 5px #7a284455}
+.pearls{position:absolute;left:12px;right:12px;bottom:12px;height:9px;border-top:2px dotted #ffe8c8}
+.berry{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffd7e2,#a62e59 70%);box-shadow:0 0 7px #ff9fbd}
+.berry.a{left:26px;bottom:28px}.berry.b{right:30px;bottom:25px}.berry.c{left:50%;bottom:20px}
+.candle{position:absolute;z-index:4;bottom:204px;left:50%;width:8px;height:45px;transform:translateX(-50%);border-radius:4px;background:repeating-linear-gradient(135deg,#fff0f3 0 7px,#d78da8 7px 12px)}
+.flame{position:absolute;top:-19px;left:50%;width:12px;height:18px;transform:translateX(-50%);border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fffbd4 0 20%,#ffd16b 35%,#f17b43 75%);filter:drop-shadow(0 0 9px #ffb45d);animation:flicker .5s infinite alternate}
+@keyframes flicker{to{transform:translateX(-50%) scale(.85) rotate(5deg)}}
+.cake-note{font:italic 17px Georgia;color:#e8bdcb;margin-top:25px}
+.message{max-width:690px;margin:65px auto;padding:32px 22px;border-top:1px solid #9d6277;border-bottom:1px solid #9d6277;color:#f1dce3;font-size:18px;line-height:2}
+.signature{font-style:italic;color:#e9a9c1;font-size:24px;margin-top:25px}
+footer{padding:35px 10px 5px;color:#ad8393;font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
+.spark{position:fixed;pointer-events:none;color:#f6c5d6;opacity:.65;animation:rise 9s linear infinite}
+@keyframes rise{from{transform:translateY(105vh) rotate(0);opacity:0}15%{opacity:.7}to{transform:translateY(-15vh) rotate(220deg);opacity:0}}
+@media(max-width:560px){main{padding-left:13px;padding-right:13px}.photo-grid{gap:8px}.photo-wrap{padding:15px 5px}.balloon{width:31px;height:42px}.b3,.b4{width:27px;height:36px}.photo-caption{font-size:13px}.cake-stage{transform:scale(.88);transform-origin:top center;height:300px}.intro{font-size:15px}}
 </style>
 </head>
 <body>
-<div id="intro"><div class="intro-inner">
-<div class="eyebrow">A little celebration, made with care</div>
-<span class="heart">♥</span>
-<h1>A secret surprise<br>is waiting...</h1>
-<p>Just for someone special</p>
-<button class="open" onclick="openSurprise()">Open your surprise</button>
-</div></div>
-<main id="main">
-<section class="hero">
-<div class="balloons"><i class="balloon"></i><i class="balloon"></i><i class="balloon"></i><i class="balloon"></i></div>
-<div class="kicker">A day to celebrate you</div>
-<h2>Happy Birthday,<br><em>Sir Ahtisham</em></h2>
-<div class="rule"></div>
-<p class="lead">To my best one — wishing you a day filled with happiness, peace, laughter and countless beautiful moments. May the year ahead bring you everything your heart wishes for.</p>
-<div class="cake-wrap"><div class="flame"></div><div class="candle"></div><div class="cake"></div><div class="plate"></div></div>
-<div class="cake-caption">A LITTLE CAKE, A BIG WISH</div>
-</section>
-<section>
-<div class="kicker">A little wish for you</div><h2>May your days<br>always <em>blossom</em></h2>
-<div class="tree"><div class="trunk"></div><div class="branch left"></div><div class="branch right"></div><span class="bloom b1">♥</span><span class="bloom b2">♥</span><span class="bloom b3">♥</span><span class="bloom b4">♥</span><span class="bloom b5">♥</span></div>
-<div class="note"><p>Some people make life a little brighter just by being in it. I hope your birthday reminds you how special you are and how much goodness you deserve. Keep smiling, keep shining, and never stop being you.</p></div>
-</section>
-<section>
-<div class="kicker">A few moments, just for you</div><h2>Two little <em>memories</em></h2>
-<p class="lead">Choose your favourite two photos and place them in these frames.</p>
-<div class="gallery">
-<figure class="frame"><div class="placeholder">YOUR FIRST PHOTO GOES HERE</div><figcaption>01 · A FAVOURITE MOMENT</figcaption></figure>
-<figure class="frame"><div class="placeholder">YOUR SECOND PHOTO GOES HERE</div><figcaption>02 · A SPECIAL MEMORY</figcaption></figure>
+<div class="opening" id="opening">
+  <div class="open-heart">♥</div>
+  <p>A little something, made just for you</p>
+  <h1>A secret surprise is waiting...</h1>
+  <button onclick="reveal()">Open your surprise</button>
 </div>
-</section>
-<section>
-<div class="kicker">With warmest wishes</div><h2>Keep shining,<br><em>Sir Ahtisham</em></h2>
-<p class="lead">Happy Birthday once again. May happiness find you in every little thing.</p>
-<div class="signature">To my best one ♥</div>
-</section>
+<main>
+  <div class="eyebrow">A day made special</div>
+  <h2>Happy Birthday,<br><span>Sir Ahtisham</span></h2>
+  <div class="subtitle">To my best one</div>
+  <div class="rule"></div>
+  <p class="intro">Some people make ordinary moments feel special. Today is all about celebrating you, the memories, the smiles, and all the little things that make you one of a kind.</p>
+
+  <section class="photo-section">
+    <div class="eyebrow">A few favourite moments</div>
+    <h2>Memories <span>to keep</span></h2>
+    <div class="photo-grid">
+      <div class="photo-wrap">
+        <span class="balloon b1"></span><span class="balloon b2"></span><span class="balloon b3"></span><span class="balloon b4"></span>
+        <div class="photo-frame"><div class="photo-placeholder"><b>01</b> Your photo goes here</div></div>
+        <div class="photo-caption">A moment to remember</div>
+      </div>
+      <div class="photo-wrap">
+        <span class="balloon b1"></span><span class="balloon b2"></span><span class="balloon b3"></span><span class="balloon b4"></span>
+        <div class="photo-frame"><div class="photo-placeholder"><b>02</b> Your photo goes here</div></div>
+        <div class="photo-caption">A memory worth keeping</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cake-section">
+    <div class="eyebrow">Make a wish</div>
+    <h2>A little <span>celebration</span></h2>
+    <div class="cake-stage">
+      <div class="cake-plate"></div>
+      <div class="cake">
+        <div class="tier bottom"><div class="drip"></div><div class="pearls"></div><i class="berry a"></i><i class="berry b"></i><i class="berry c"></i></div>
+        <div class="tier middle"><div class="drip"></div><div class="pearls"></div></div>
+        <div class="tier top"><div class="drip"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+    </div>
+    <div class="cake-note">May this year bring you endless reasons to smile.</div>
+  </section>
+
+  <div class="message">
+    On your special day, I wish you happiness that stays, success that inspires, and peace in every step ahead. May every little wish of yours find its way to you. Keep smiling and keep being your wonderful self.
+    <div class="signature">To my best one ♥</div>
+  </div>
+  <footer>Made with warmth &amp; a little bit of magic</footer>
 </main>
-<footer>MADE WITH CARE · JUST FOR YOU</footer>
 <script>
-function openSurprise(){
- document.getElementById('intro').classList.add('hide');
- document.getElementById('main').classList.add('show');
- setInterval(()=>{
-  const h=document.createElement('span');h.className='float-heart';h.textContent='♥';
-  h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*17)+'px';
-  h.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(h);
-  setTimeout(()=>h.remove(),14000);
- },650);
-}
+function reveal(){document.getElementById('opening').classList.add('hide');}
+for(let i=0;i<12;i++){let s=document.createElement('div');s.className='spark';s.textContent=i%2?'✦':'♥';s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*9)+'s';s.style.fontSize=(10+Math.random()*12)+'px';document.body.appendChild(s);}
 </script>
-</body></html>
+</body>
+</html>
