@@ -56,6 +56,17 @@ h2{font-size:clamp(30px,7vw,48px);font-weight:400;color:#9b596d;margin-bottom:14
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 footer{text-align:center;padding:30px;color:#b0808e;font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
 @media(max-width:460px){.photo-grid{gap:9px}.photo-card{padding:7px 7px 13px}.caption{font-size:12px}.section{padding:60px 14px}}
+
+.cake-trigger{display:block;border:0;background:transparent;padding:0;cursor:pointer;animation:cakeEnter .9s cubic-bezier(.2,.9,.25,1.3) both}
+@keyframes cakeEnter{0%{transform:translateY(55px) scale(.45);opacity:0}70%{transform:translateY(-8px) scale(1.06);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+.cake-popup{position:fixed;inset:0;z-index:50;background:rgba(73,39,52,.72);display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(7px)}
+.cake-popup.show{display:flex;animation:fade .25s ease}
+.cake-popup-card{width:min(440px,100%);min-height:390px;border:1px solid #fff4e6;border-radius:28px;background:linear-gradient(145deg,#fff8f2,#f7dce3);box-shadow:0 25px 80px #2b102b55;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 18px;text-align:center}
+.cake-popup-card h2{font-size:34px}
+.cake-popup-card .cake{transform:scale(1.12);margin:40px auto 28px;animation:bigCakePop .75s cubic-bezier(.15,.9,.25,1.35) both}
+@keyframes bigCakePop{0%{transform:scale(.1) rotate(-12deg);opacity:0}75%{transform:scale(1.2) rotate(3deg);opacity:1}100%{transform:scale(1.12) rotate(0)}}
+.close-cake{border:1px solid #d9aab6;background:#fff8f4;color:#875164;border-radius:30px;padding:11px 23px;margin-top:12px;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -77,13 +88,13 @@ footer{text-align:center;padding:30px;color:#b0808e;font:10px Arial,sans-serif;l
   <div class="kicker">Today is all about you</div>
   <h1>Happy Birthday,<br>Sir Ahtisham</h1>
   <div class="sub">To my best one</div>
-  <div class="cake">
+  <button class="cake cake-trigger" id="cakeTrigger" type="button" aria-label="Tap to reveal the birthday cake" onclick="openCake()">
     <div class="tier top"><div class="icing"></div></div>
     <div class="tier mid"><div class="icing"></div></div>
     <div class="tier low"><div class="icing"></div></div>
     <div class="candle"><span class="flame"></span></div><div class="plate"></div>
-  </div>
-  <p class="sub">Make a wish ✨</p>
+  </button>
+  <p class="sub" id="cakeHint">Tap the cake to make a wish ✨</p>
   <button class="btn" onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">See your surprise</button>
 </section>
 <section class="section" id="memories">
@@ -111,6 +122,22 @@ footer{text-align:center;padding:30px;color:#b0808e;font:10px Arial,sans-serif;l
     <p style="text-align:right">— Javeria</p>
   </div>
 </section>
+
+<div class="cake-popup" id="cakePopup" role="dialog" aria-modal="true" aria-label="Birthday cake surprise" onclick="if(event.target===this)closeCake()">
+  <div class="cake-popup-card">
+    <div class="kicker">A wish just for you</div>
+    <h2>Make a wish, Sir Ahtisham! 🎂</h2>
+    <div class="cake" aria-hidden="true">
+      <div class="tier top"><div class="icing"></div></div>
+      <div class="tier mid"><div class="icing"></div></div>
+      <div class="tier low"><div class="icing"></div></div>
+      <div class="candle"><span class="flame"></span></div><div class="plate"></div>
+    </div>
+    <p class="sub">May your day be full of happiness ✨</p>
+    <button class="close-cake" type="button" onclick="closeCake()">Continue 💗</button>
+  </div>
+</div>
+
 <footer>Made with love · A Birthday Surprise for Sir Ahtisham</footer>
 <script>
 const balloons=[...document.querySelectorAll('.balloon')];
@@ -119,6 +146,16 @@ balloons.forEach(b=>b.addEventListener('click',()=>{
   b.classList.add('pop');
   if(balloons.every(x=>x.classList.contains('pop'))) document.getElementById('continue').style.display='inline-block';
 }));
+
+function openCake(){
+ const popup=document.getElementById('cakePopup');
+ popup.classList.add('show');
+ startMusic();
+}
+function closeCake(){
+ document.getElementById('cakePopup').classList.remove('show');
+}
+
 function goBirthday(){document.getElementById('birthday').scrollIntoView({behavior:'smooth'});startMusic();}
 function openLetter(){document.getElementById('letter').classList.add('open');startMusic();}
 let audioCtx=null,musicStarted=false;
