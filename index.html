@@ -28,35 +28,43 @@ h2{font-size:clamp(30px,7vw,48px);font-weight:400;color:#9b596d;margin-bottom:14
 @keyframes sway{0%,100%{translate:0 0;rotate:-4deg}50%{translate:5px -12px;rotate:5deg}}
 @keyframes pop{to{scale:1.7;opacity:0;filter:blur(5px)}}
 #birthday{background:linear-gradient(180deg,#fff3ed,#f9e0e5)}
-/* Interactive layered cake */
-.cake-trigger{display:block;position:relative;width:260px;height:230px;margin:24px auto 4px;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(0 15px 18px #9b647333);animation:cakeEnter .9s cubic-bezier(.2,.9,.25,1.3) both;touch-action:manipulation}
+/* Simple two-tier pastel cake */
+.cake-trigger{display:block;position:relative;width:260px;height:220px;margin:24px auto 4px;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(0 15px 18px #9b647333);animation:cakeEnter .9s cubic-bezier(.2,.9,.25,1.3) both;touch-action:manipulation}
 .cake-art{position:absolute;inset:0;transition:transform .35s ease}
-.cake-trigger:active .cake-art{transform:scale(.94)}
-.cake-plate{position:absolute;left:5px;right:5px;bottom:12px;height:17px;border-radius:50%;background:linear-gradient(90deg,#b99055,#fff0bd 45%,#c8a45f);box-shadow:0 5px 8px #80534425}
-.cake-tier{position:absolute;left:50%;transform:translateX(-50%);border:2px solid #fff9f1;border-radius:15px 15px 20px 20px;box-shadow:inset 0 -9px 12px #b86f8130,0 4px 7px #9b596d16}
-.cake-tier.bottom{width:230px;height:75px;bottom:24px;background:linear-gradient(90deg,#e7ad9e,#fff0e8 48%,#e5a99c)}
-.cake-tier.middle{width:170px;height:65px;bottom:91px;background:linear-gradient(90deg,#e6a5b5,#fff0ed 48%,#df9aab)}
-.cake-tier.top{width:108px;height:53px;bottom:150px;background:linear-gradient(90deg,#efc0ca,#fff3ed 48%,#e6a9b8)}
-.cake-icing{position:absolute;top:-2px;left:-1px;right:-1px;height:17px;border-radius:50%;background:#fff9f1;border-bottom:2px solid #f3d7d5}
-.cake-drip{position:absolute;top:8px;width:11px;height:18px;border-radius:0 0 8px 8px;background:#fff9f1}
-.cake-drip.d1{left:22%}.cake-drip.d2{left:49%;height:24px}.cake-drip.d3{right:20%;height:14px}
-.cake-decoration{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:space-evenly;font-size:15px;color:#c77c8e}
-.cake-candle{position:absolute;z-index:4;bottom:196px;left:50%;width:9px;height:37px;transform:translateX(-50%);border-radius:5px;background:repeating-linear-gradient(135deg,#fff 0 6px,#df9eae 6px 11px);box-shadow:0 1px 3px #9b596d35}
-.cake-flame{position:absolute;left:50%;top:-19px;width:15px;height:20px;transform:translateX(-50%);border-radius:55% 55% 50% 50%;background:radial-gradient(ellipse at 50% 70%,#fffbd9 0 20%,#ffd06c 43%,#f18c58 76%);filter:drop-shadow(0 0 9px #ffc46d);animation:flameDance .65s ease-in-out infinite alternate}
-.cake-trigger:hover .cake-art{transform:translateY(-5px)}
+.cake-trigger:active .cake-art{transform:scale(.96)}
+.cake-plate{position:absolute;left:8px;right:8px;bottom:13px;height:16px;border-radius:50%;background:linear-gradient(90deg,#c5a064,#fff0bd 48%,#c6a15e);box-shadow:0 5px 8px #80534425}
+.cake-tier{position:absolute;left:50%;transform:translateX(-50%);border:2px solid #fff9f1;border-radius:13px 13px 17px 17px;box-shadow:inset 0 -8px 12px #b86f8122,0 4px 7px #9b596d16}
+.cake-tier.bottom{width:226px;height:78px;bottom:25px;background:linear-gradient(90deg,#e7c56f,#fff0b9 48%,#e6c16b)}
+.cake-tier.top{width:154px;height:67px;bottom:96px;background:linear-gradient(90deg,#e6a5b5,#fff0ed 48%,#df9aab)}
+.cake-icing{position:absolute;top:-2px;left:-1px;right:-1px;height:16px;border-radius:50%;background:#fff9f1;border-bottom:2px solid #f3d7d5}
+.cake-drip{position:absolute;top:8px;width:10px;height:15px;border-radius:0 0 8px 8px;background:#fff9f1}
+.cake-drip.d1{left:22%}.cake-drip.d2{left:49%;height:20px}.cake-drip.d3{right:20%;height:13px}
+.cake-decoration{position:absolute;top:28px;left:0;right:0;display:flex;justify-content:space-evenly;font-size:14px;color:#bd8b57}
+.cake-candle{position:absolute;z-index:5;bottom:161px;width:9px;height:35px;border:0;border-radius:5px;background:repeating-linear-gradient(135deg,#fff 0 6px,#df9eae 6px 11px);box-shadow:0 1px 3px #9b596d35;padding:0;cursor:pointer}
+.cake-candle:nth-of-type(1){left:24%}.cake-candle:nth-of-type(2){left:37%}.cake-candle:nth-of-type(3){left:50%;transform:translateX(-50%)}.cake-candle:nth-of-type(4){left:63%}.cake-candle:nth-of-type(5){left:76%}
+.cake-flame{position:absolute;left:50%;top:-19px;width:14px;height:19px;transform:translateX(-50%);border-radius:55% 55% 50% 50%;background:radial-gradient(ellipse at 50% 70%,#fffbd9 0 20%,#ffd06c 43%,#f18c58 76%);filter:drop-shadow(0 0 8px #ffc46d);animation:flameDance .65s ease-in-out infinite alternate;pointer-events:none}
+.cake-candle.blown .cake-flame{display:none}
+.cake-candle.blown{opacity:.48;filter:grayscale(.5)}
+.cake-trigger:hover .cake-art{transform:translateY(-4px)}
 @keyframes cakeEnter{0%{transform:translateY(60px) scale(.45);opacity:0}70%{transform:translateY(-8px) scale(1.06);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
 @keyframes flameDance{to{transform:translateX(-50%) rotate(7deg) scale(.86)}}
-.cake-popup{position:fixed;inset:0;z-index:50;background:rgba(73,39,52,.76);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease}
+.cake-popup{position:fixed;inset:0;z-index:50;background:rgba(73,39,52,.72);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease}
 .cake-popup.show{opacity:1;visibility:visible;pointer-events:auto}
-.cake-popup-card{position:relative;width:min(460px,100%);min-height:490px;border:1px solid #fff4e6;border-radius:30px;background:radial-gradient(circle at 50% 30%,#fffdf8,#f8dce4 75%);box-shadow:0 25px 80px #2b102b66;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px 18px;text-align:center;overflow:hidden}
+.cake-popup-card{position:relative;width:min(460px,100%);min-height:490px;border:1px solid #fff4e6;border-radius:30px;background:radial-gradient(circle at 50% 30%,#fffdf8,#f8dce4 75%);box-shadow:0 25px 80px #2b102b66;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px;text-align:center;overflow:hidden}
 .cake-popup-card:before,.cake-popup-card:after{content:"✦";position:absolute;color:#d9b66f;font-size:25px;animation:twinkle 1.5s ease-in-out infinite alternate}
 .cake-popup-card:before{top:24px;left:28px}.cake-popup-card:after{right:30px;bottom:35px}
-.cake-popup-card h2{font-size:clamp(27px,7vw,36px);margin:12px 0 0}
-.cake-popup-card .cake-trigger{width:280px;height:250px;margin:24px auto 8px;animation:bigCakePop .8s cubic-bezier(.15,.9,.25,1.35) both;cursor:default}
+.cake-popup-card h2{font-size:clamp(25px,6.5vw,35px);margin:10px 0 0}
+.cake-popup-card .cake-trigger{width:280px;height:220px;margin:22px auto 0;animation:bigCakePop .8s cubic-bezier(.15,.9,.25,1.35) both;cursor:default}
 .cake-popup-card .cake-trigger:active .cake-art{transform:none}
+.cake-popup-card .cake-tier.bottom{width:238px}.cake-popup-card .cake-tier.top{width:164px}
+.cake-popup-card .cake-candle{bottom:161px}
+.cake-instruction{margin:4px 0 0;font:13px Arial,sans-serif;letter-spacing:1px;color:#a56c7e}
+.candle-count{font:12px Arial,sans-serif;color:#a56c7e;margin:10px 0 0}
+.next-cake{display:none;margin-top:17px;border:1px solid #d9aab6;background:linear-gradient(135deg,#fff9f5,#f3cbd7);color:#875164;border-radius:30px;padding:13px 30px;box-shadow:0 8px 22px #a9687c22;cursor:pointer}
+.next-cake.visible{display:inline-block;animation:fadeIn .45s ease both}
 @keyframes bigCakePop{0%{transform:translateY(65px) scale(.12) rotate(-12deg);opacity:0}70%{transform:translateY(-8px) scale(1.12) rotate(3deg);opacity:1}100%{transform:translateY(0) scale(1) rotate(0);opacity:1}}
 @keyframes twinkle{to{transform:scale(1.4) rotate(25deg);opacity:.45}}
-.close-cake{border:1px solid #d9aab6;background:#fff8f4;color:#875164;border-radius:30px;padding:12px 25px;margin-top:14px;cursor:pointer;box-shadow:0 7px 18px #a9687c20}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .section{padding:75px 18px;text-align:center;position:relative}
 .photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:720px;margin:30px auto}
 .photo-card{background:#fffaf7;padding:10px 10px 18px;box-shadow:0 12px 28px #96637324;transform:rotate(-2deg);border:1px solid #f2d7d9}
@@ -71,10 +79,9 @@ h2{font-size:clamp(30px,7vw,48px);font-weight:400;color:#9b596d;margin-bottom:14
 .envelope:before{content:"";position:absolute;inset:0;background:#f6d4ce;clip-path:polygon(0 0,50% 58%,100% 0)}
 .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#c8798b;color:white;display:grid;place-items:center;font-size:15px}
 .letter{display:none;max-width:650px;margin:25px auto 0;background:#fffaf5;padding:28px 22px;border:1px solid #efd4d0;box-shadow:0 12px 30px #986b7620;line-height:1.9;color:#805665;text-align:left}
-.letter.open{display:block;animation:fade .7s ease}
-@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.letter.open{display:block;animation:fadeIn .7s ease}
 footer{text-align:center;padding:30px;color:#b0808e;font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
-@media(max-width:460px){.photo-grid{gap:9px}.photo-card{padding:7px 7px 13px}.caption{font-size:12px}.section{padding:60px 14px}.cake-trigger{transform:scale(.9)}}
+@media(max-width:460px){.photo-grid{gap:9px}.photo-card{padding:7px 7px 13px}.caption{font-size:12px}.section{padding:60px 14px}}
 .heart-float{position:fixed;z-index:1;bottom:-30px;color:#d98da2;opacity:0;pointer-events:none;animation:heartRise linear infinite;text-shadow:0 2px 8px #fff8}
 @keyframes heartRise{0%{transform:translateY(0) rotate(-12deg);opacity:0}12%{opacity:.42}85%{opacity:.35}100%{transform:translateY(-115vh) rotate(18deg);opacity:0}}
 </style>
@@ -94,6 +101,7 @@ footer{text-align:center;padding:30px;color:#b0808e;font:10px Arial,sans-serif;l
   <p class="instruction">Tap each balloon to pop it 🎈</p>
   <button class="btn" id="continue" style="display:none" onclick="goBirthday()">Continue to your surprise</button>
 </section>
+
 <section class="screen" id="birthday">
   <div class="kicker">Today is all about you</div>
   <h1>Happy Birthday,<br>Sir Ahtisham</h1>
@@ -102,14 +110,18 @@ footer{text-align:center;padding:30px;color:#b0808e;font:10px Arial,sans-serif;l
     <span class="cake-art">
       <span class="cake-plate"></span>
       <span class="cake-tier bottom"><span class="cake-icing"></span><i class="cake-drip d1"></i><i class="cake-drip d2"></i><i class="cake-drip d3"></i><span class="cake-decoration">✦　♡　✦</span></span>
-      <span class="cake-tier middle"><span class="cake-icing"></span><i class="cake-drip d1"></i><i class="cake-drip d2"></i><i class="cake-drip d3"></i><span class="cake-decoration">♡　✦　♡</span></span>
-      <span class="cake-tier top"><span class="cake-icing"></span><i class="cake-drip d1"></i><i class="cake-drip d2"></i><i class="cake-drip d3"></i></span>
-      <span class="cake-candle"><span class="cake-flame"></span></span>
+      <span class="cake-tier top"><span class="cake-icing"></span><i class="cake-drip d1"></i><i class="cake-drip d2"></i><i class="cake-drip d3"></i><span class="cake-decoration">♡　✦　♡</span></span>
+      <span class="cake-candle" style="left:24%"><span class="cake-flame"></span></span>
+      <span class="cake-candle" style="left:37%"><span class="cake-flame"></span></span>
+      <span class="cake-candle" style="left:50%;transform:translateX(-50%)"><span class="cake-flame"></span></span>
+      <span class="cake-candle" style="left:63%"><span class="cake-flame"></span></span>
+      <span class="cake-candle" style="left:76%"><span class="cake-flame"></span></span>
     </span>
   </button>
   <p class="sub" id="cakeHint">Tap the cake to make a wish ✨</p>
   <button class="btn" onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">See your surprise</button>
 </section>
+
 <section class="section" id="memories">
   <div class="kicker">A few favourite moments</div><h2>Memories to keep</h2>
   <p>Some moments deserve a special place.</p>
@@ -135,23 +147,29 @@ footer{text-align:center;padding:30px;color:#b0808e;font:10px Arial,sans-serif;l
     <p style="text-align:right">— Javeria</p>
   </div>
 </section>
+
 <div class="cake-popup" id="cakePopup" role="dialog" aria-modal="true" aria-label="Birthday cake surprise" onclick="if(event.target===this)closeCake()">
   <div class="cake-popup-card">
     <div class="kicker">A wish just for you</div>
     <h2>Make a wish, Sir Ahtisham! 🎂</h2>
-    <button class="cake-trigger" type="button" aria-label="Birthday cake revealed">
-      <span class="cake-art">
-        <span class="cake-plate"></span>
-        <span class="cake-tier bottom"><span class="cake-icing"></span><i class="cake-drip d1"></i><i class="cake-drip d2"></i><i class="cake-drip d3"></i><span class="cake-decoration">✦　♡　✦</span></span>
-        <span class="cake-tier middle"><span class="cake-icing"></span><i class="cake-drip d1"></i><i class="cake-drip d2"></i><i class="cake-drip d3"></i><span class="cake-decoration">♡　✦　♡</span></span>
-        <span class="cake-tier top"><span class="cake-icing"></span><i class="cake-drip d1"></i><i class="cake-drip d2"></i><i class="cake-drip d3"></i></span>
-        <span class="cake-candle"><span class="cake-flame"></span></span>
-      </span>
-    </button>
-    <p class="sub">May your day be full of happiness ✨</p>
-    <button class="close-cake" type="button" onclick="closeCake()">Continue 💗</button>
+    <div class="cake-trigger" aria-label="Cake with five candles">
+      <div class="cake-art">
+        <div class="cake-plate"></div>
+        <div class="cake-tier bottom"><span class="cake-icing"></span><i class="cake-drip d1"></i><i class="cake-drip d2"></i><i class="cake-drip d3"></i><span class="cake-decoration">✦　♡　✦</span></div>
+        <div class="cake-tier top"><span class="cake-icing"></span><i class="cake-drip d1"></i><i class="cake-drip d2"></i><i class="cake-drip d3"></i><span class="cake-decoration">♡　✦　♡</span></div>
+        <button class="cake-candle" type="button" aria-label="Blow out candle 1" onclick="blowCandle(event,0)"><span class="cake-flame"></span></button>
+        <button class="cake-candle" type="button" aria-label="Blow out candle 2" onclick="blowCandle(event,1)"><span class="cake-flame"></span></button>
+        <button class="cake-candle" type="button" aria-label="Blow out candle 3" onclick="blowCandle(event,2)"><span class="cake-flame"></span></button>
+        <button class="cake-candle" type="button" aria-label="Blow out candle 4" onclick="blowCandle(event,3)"><span class="cake-flame"></span></button>
+        <button class="cake-candle" type="button" aria-label="Blow out candle 5" onclick="blowCandle(event,4)"><span class="cake-flame"></span></button>
+      </div>
+    </div>
+    <p class="cake-instruction" id="candleInstruction">Tap all 5 candles to blow them out 🕯️</p>
+    <p class="candle-count" id="candleCount">5 candles left</p>
+    <button class="next-cake" id="nextCake" type="button" onclick="finishCake()">Next surprise ♥</button>
   </div>
 </div>
+
 <footer>Made with love · A Birthday Surprise for Sir Ahtisham</footer>
 <script>
 const balloons=[...document.querySelectorAll('.balloon')];
@@ -160,12 +178,33 @@ balloons.forEach(b=>b.addEventListener('click',()=>{
   b.classList.add('pop');
   if(balloons.every(x=>x.classList.contains('pop'))) document.getElementById('continue').style.display='inline-block';
 }));
+let blownCandles=0;
 function openCake(){
  const popup=document.getElementById('cakePopup');
  popup.classList.add('show');
  startMusic();
 }
+function blowCandle(event,index){
+ event.stopPropagation();
+ const candles=[...document.querySelectorAll('#cakePopup .cake-candle')];
+ const candle=candles[index];
+ if(!candle || candle.classList.contains('blown'))return;
+ candle.classList.add('blown');
+ candle.setAttribute('aria-label','Candle '+(index+1)+' blown out');
+ blownCandles++;
+ const left=5-blownCandles;
+ document.getElementById('candleCount').textContent=left===0?'All candles are out!':' '+left+' candle'+(left===1?'':'s')+' left';
+ if(left===0){
+   document.getElementById('candleInstruction').textContent='Your wish is ready to come true! ✨';
+   document.getElementById('nextCake').classList.add('visible');
+   startMusic();
+ }
+}
 function closeCake(){document.getElementById('cakePopup').classList.remove('show')}
+function finishCake(){
+ closeCake();
+ document.getElementById('memories').scrollIntoView({behavior:'smooth'});
+}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCake()});
 function goBirthday(){document.getElementById('birthday').scrollIntoView({behavior:'smooth'});startMusic()}
 function openLetter(){document.getElementById('letter').classList.add('open');startMusic()}
